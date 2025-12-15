@@ -1,0 +1,274 @@
+import React, { useState } from 'react';
+import { Download, Check, X, DollarSign } from 'lucide-react';
+import * as XLSX from 'xlsx';
+
+const StudentPaymentTracker = () => {
+  const [students] = useState([
+    { no: 1, nama: "NAZWA IRFAYANTI NASUTION", npm: "238400003" },
+    { no: 2, nama: "MUHAMMAD RAZA LUTHFAN S", npm: "23840008" },
+    { no: 3, nama: "DEVI RAJA GUK-GUK", npm: "238400014" },
+    { no: 4, nama: "QANITA LABIBAH M", npm: "238400015" },
+    { no: 5, nama: "EFRENTA KEKAL PERANGIN-ANGIN", npm: "238400021" },
+    { no: 6, nama: "RAFA DWI ATHAYA", npm: "238400023" },
+    { no: 7, nama: "MUHAMMAD FARID SIREGAR", npm: "238400027" },
+    { no: 8, nama: "ABIDAH THAHIRAH DALI MUNTHE", npm: "238400028" },
+    { no: 9, nama: "PINGKAN HENDRIANA", npm: "238400030" },
+    { no: 10, nama: "FELIXSUS SINAGA", npm: "238400036" },
+    { no: 11, nama: "BUKIT FAJAR LUBIS", npm: "238400037" },
+    { no: 12, nama: "M. RIZQY PERDANA S", npm: "238400041" },
+    { no: 13, nama: "ATAYA PUTRI", npm: "238400043" },
+    { no: 14, nama: "RACHEL ELIANA NDRURU", npm: "23840004" },
+    { no: 15, nama: "S. SHALINI ISWARI", npm: "238400046" },
+    { no: 16, nama: "SONDANG FRISILLIA M", npm: "238400050" },
+    { no: 17, nama: "AHMAD MULIA DAULAY", npm: "238400053" },
+    { no: 18, nama: "AULIA SYACHREZY", npm: "238400054" },
+    { no: 19, nama: "SHELVIRA KHAIRUNISA IVARA", npm: "238400056" },
+    { no: 20, nama: "GIBRAN DIAZ A. PANE", npm: "238400057" },
+    { no: 21, nama: "DARWIN BUULOLO", npm: "238400064" },
+    { no: 22, nama: "KHARISMA KALITA", npm: "238400066" },
+    { no: 23, nama: "SHARWINDAS", npm: "238400067" },
+    { no: 24, nama: "ANANDA RISKY P", npm: "238400068" },
+    { no: 25, nama: "RABITHAH MADADINA", npm: "238400071" },
+    { no: 26, nama: "SETEPIN BASTIAN S", npm: "238400076" },
+    { no: 27, nama: "BRIAN DASHIWA PANDIA", npm: "238400078" },
+    { no: 28, nama: "DEA EUNIKE BR. TARIGAN", npm: "238400080" },
+    { no: 29, nama: "STEFANUS ORLANDO A", npm: "238400082" },
+    { no: 30, nama: "DAFFA AL WALEEQ", npm: "238400093" },
+    { no: 31, nama: "ARIESKA HERFIA PUTRI", npm: "238400094" },
+    { no: 32, nama: "TOPSY MARTUA HSB", npm: "238400104" },
+    { no: 33, nama: "NAJWA ALIYA", npm: "238400198" },
+    { no: 34, nama: "MUHAMMAD IKHSAN POHAN", npm: "198400111" },
+    { no: 35, nama: "ALFADLI SYAHPUTRA SITEPU", npm: "238400026" },
+    { no: 36, nama: "NIRHVEND HARI HAREEN", npm: "238400063" },
+    { no: 37, nama: "CINDY CLARA BR SEMBIRING", npm: "238400095" },
+    { no: 38, nama: "IALOI PAJAR AGAPES COLIA", npm: "238400098" },
+    { no: 39, nama: "M ARYA SHANDY PUTRA TIRTA", npm: "238400101" },
+    { no: 40, nama: "NABILA RIZKI YULIANTI", npm: "238400103" },
+    { no: 41, nama: "PIERRE SYALOM SIMANJUNTAK", npm: "238400109" },
+    { no: 42, nama: "SALWAH SUKRIA", npm: "238400114" },
+    { no: 43, nama: "JOY EFRATA EKA TAMA", npm: "238400117" },
+    { no: 44, nama: "RORY JEREMY DANIEL HUTASOIT", npm: "238400120" },
+    { no: 45, nama: "DEWI BINA APRILIA", npm: "238400123" },
+    { no: 46, nama: "PUTRA HONEST SETIAWAN GULO", npm: "238400123" },
+    { no: 47, nama: "MUHAMMAD ISYA", npm: "238400129" },
+    { no: 48, nama: "TIMAWAR ROTUA BATUBARA", npm: "238400130" },
+    { no: 49, nama: "BERKAT HIDAYAT LAIA", npm: "238400131" },
+    { no: 50, nama: "RAMA CROWN SETABIL BR GINTING", npm: "238400134" },
+    { no: 51, nama: "PRAYOGA MUSTAFA", npm: "238400136" },
+    { no: 52, nama: "VIONA AGUSTINA PUTRI SINAGA", npm: "238400140" },
+    { no: 53, nama: "SYARIFAH NAJWA", npm: "238400141" },
+    { no: 54, nama: "RAFAEL ANDRE KARTIKO SIBATUBARA", npm: "238400144" },
+    { no: 55, nama: "SAFRIJAL", npm: "238400148" },
+    { no: 56, nama: "STEVEN SINAMBELA", npm: "238400150" },
+    { no: 57, nama: "ANGELINA HELEN SANTY PASARIBU", npm: "238400153" },
+    { no: 58, nama: "MUHAMMAD RIZQI ANANDA SIREGAR", npm: "238400162" },
+    { no: 59, nama: "LUIS ENRIKO", npm: "238400163" },
+    { no: 60, nama: "MUHAMMAD SYARIF HIDAYAT", npm: "238400168" },
+    { no: 61, nama: "STEFFIANI REJEKI HUTAGAOL", npm: "238400175" },
+    { no: 62, nama: "ROMI PUTRA PRATAMA", npm: "238400180" },
+    { no: 63, nama: "ZAINI SYAHFITRI MRP", npm: "238400190" },
+    { no: 64, nama: "MARTA ARNI LAIA", npm: "238400105" },
+    { no: 65, nama: "DEA REHULINA BARUS", npm: "238400184" },
+    { no: 66, nama: "AMELIA SINULINGGA", npm: "238400118" },
+    { no: 67, nama: "RAKA RAYNATA", npm: "238400167" },
+    { no: 68, nama: "NUMBUR ROMAS TARIO", npm: "238400193" },
+    { no: 69, nama: "GRACE APRILIA P MANULLANG", npm: "238400045" }
+  ]);
+
+  const weeks = Array.from({ length: 16 }, (_, i) => i + 1);
+  
+  const [payments, setPayments] = useState(() => {
+    const initial = {};
+    students.forEach(s => {
+      initial[s.npm] = {};
+      weeks.forEach(w => {
+        initial[s.npm][w] = false;
+      });
+    });
+    return initial;
+  });
+
+  const togglePayment = (npm, week) => {
+    setPayments(prev => ({
+      ...prev,
+      [npm]: {
+        ...prev[npm],
+        [week]: !prev[npm][week]
+      }
+    }));
+  };
+
+  const getTotal = (npm) => {
+    return Object.values(payments[npm] || {}).filter(Boolean).length;
+  };
+
+  const getTotalPaidStudents = (week) => {
+    return students.filter(s => payments[s.npm]?.[week]).length;
+  };
+
+  const exportToExcel = () => {
+    const data = students.map(student => {
+      const row = {
+        'No': student.no,
+        'Nama': student.nama,
+        'NPM': student.npm
+      };
+      
+      weeks.forEach(week => {
+        row[`Minggu ${week}`] = payments[student.npm][week] ? '✓' : '';
+      });
+      
+      row['Total'] = getTotal(student.npm);
+      return row;
+    });
+
+    const ws = XLSX.utils.json_to_sheet(data);
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, 'Pembayaran Uang Kas');
+    
+    const colWidths = [
+      { wch: 5 },
+      { wch: 35 },
+      { wch: 15 },
+      ...weeks.map(() => ({ wch: 10 })),
+      { wch: 8 }
+    ];
+    ws['!cols'] = colWidths;
+    
+    XLSX.writeFile(wb, 'Pembayaran_Uang_Kas_Mahasiswa.xlsx');
+  };
+
+  const totalPaid = students.reduce((sum, s) => sum + getTotal(s.npm), 0);
+  const totalExpected = students.length * weeks.length;
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 p-6">
+      <div className="max-w-7xl mx-auto">
+        <div className="bg-white rounded-xl shadow-lg p-6 mb-6">
+          <div className="flex items-center justify-between mb-6">
+            <div>
+              <h1 className="text-3xl font-bold text-gray-800 flex items-center gap-3">
+                <DollarSign className="text-green-600" />
+                Pembayaran Uang Kas Mahasiswa
+              </h1>
+              <p className="text-gray-600 mt-2">Klik pada kotak untuk menandai pembayaran</p>
+            </div>
+            <button
+              onClick={exportToExcel}
+              className="flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg transition-colors shadow-md"
+            >
+              <Download size={20} />
+              Download Excel
+            </button>
+          </div>
+
+          <div className="grid grid-cols-3 gap-4 mb-6">
+            <div className="bg-blue-50 rounded-lg p-4">
+              <p className="text-sm text-gray-600">Total Mahasiswa</p>
+              <p className="text-2xl font-bold text-blue-600">{students.length}</p>
+            </div>
+            <div className="bg-green-50 rounded-lg p-4">
+              <p className="text-sm text-gray-600">Pembayaran Terkumpul</p>
+              <p className="text-2xl font-bold text-green-600">{totalPaid}</p>
+            </div>
+            <div className="bg-orange-50 rounded-lg p-4">
+              <p className="text-sm text-gray-600">Persentase</p>
+              <p className="text-2xl font-bold text-orange-600">
+                {((totalPaid / totalExpected) * 100).toFixed(1)}%
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="bg-white rounded-xl shadow-lg overflow-hidden">
+          <div className="overflow-x-auto">
+            <table className="w-full">
+              <thead className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white">
+                <tr>
+                  <th className="px-4 py-3 text-left sticky left-0 bg-blue-600 z-10">No</th>
+                  <th className="px-4 py-3 text-left sticky left-12 bg-blue-600 z-10 min-w-[280px]">Nama</th>
+                  <th className="px-4 py-3 text-left">NPM</th>
+                  {weeks.map(week => (
+                    <th key={week} className="px-2 py-3 text-center min-w-[60px]">
+                      <div className="text-xs">Minggu</div>
+                      <div className="font-bold">{week}</div>
+                      <div className="text-xs mt-1 opacity-80">
+                        {getTotalPaidStudents(week)}/{students.length}
+                      </div>
+                    </th>
+                  ))}
+                  <th className="px-4 py-3 text-center bg-indigo-700">Total</th>
+                </tr>
+              </thead>
+              <tbody>
+                {students.map((student, idx) => (
+                  <tr 
+                    key={student.npm}
+                    className={idx % 2 === 0 ? 'bg-gray-50' : 'bg-white'}
+                  >
+                    <td className="px-4 py-3 font-medium sticky left-0 bg-inherit z-10 border-r">
+                      {student.no}
+                    </td>
+                    <td className="px-4 py-3 sticky left-12 bg-inherit z-10 border-r font-medium">
+                      {student.nama}
+                    </td>
+                    <td className="px-4 py-3 text-gray-600">{student.npm}</td>
+                    {weeks.map(week => (
+                      <td key={week} className="px-2 py-3 text-center">
+                        <button
+                          onClick={() => togglePayment(student.npm, week)}
+                          className={`w-10 h-10 rounded-lg transition-all duration-200 flex items-center justify-center ${
+                            payments[student.npm][week]
+                              ? 'bg-green-500 hover:bg-green-600 text-white shadow-md'
+                              : 'bg-gray-200 hover:bg-gray-300 text-gray-400'
+                          }`}
+                        >
+                          {payments[student.npm][week] ? (
+                            <Check size={20} strokeWidth={3} />
+                          ) : (
+                            <X size={20} strokeWidth={2} />
+                          )}
+                        </button>
+                      </td>
+                    ))}
+                    <td className="px-4 py-3 text-center font-bold">
+                      <span className={`inline-block px-3 py-1 rounded-full ${
+                        getTotal(student.npm) === weeks.length
+                          ? 'bg-green-100 text-green-700'
+                          : getTotal(student.npm) > weeks.length / 2
+                          ? 'bg-yellow-100 text-yellow-700'
+                          : 'bg-red-100 text-red-700'
+                      }`}>
+                        {getTotal(student.npm)}/{weeks.length}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div className="mt-6 bg-white rounded-xl shadow-lg p-6">
+          <h3 className="text-lg font-semibold mb-4 text-gray-800">Keterangan:</h3>
+          <div className="flex gap-6 flex-wrap">
+            <div className="flex items-center gap-2">
+              <div className="w-10 h-10 bg-green-500 rounded-lg flex items-center justify-center text-white">
+                <Check size={20} />
+              </div>
+              <span className="text-gray-700">Sudah Bayar</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="w-10 h-10 bg-gray-200 rounded-lg flex items-center justify-center text-gray-400">
+                <X size={20} />
+              </div>
+              <span className="text-gray-700">Belum Bayar</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default StudentPaymentTracker;
